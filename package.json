@@ -1,35 +1,50 @@
 {
-  "name": "axis-monorepo",
-  "version": "0.0.0",
-  "description": "Unified network toolkit featuring IP manipulation, RDAP client/server, DNS management with DoH support",
-  "private": true,
+  "name": "rdap",
+  "version": "0.0.14",
+  "description": "Modern RDAP client and server with RFC compliance, bootstrap service, and h3 integration",
+  "type": "module",
+  "main": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./server": {
+      "import": "./dist/server.mjs",
+      "require": "./dist/server.cjs",
+      "types": "./dist/server.d.ts"
+    }
+  },
   "scripts": {
-    "dev": "pnpm -r dev",
-    "build": "pnpm -r build",
-    "lint": "basis lint --all",
-    "postinstall": "pnpm dev && basis git setup"
+    "dev": "unbuild --stub",
+    "build": "unbuild",
+    "update": "tsx scripts/update.ts",
+    "example:rdap": "tsx examples/rdap.ts",
+    "example:server": "tsx examples/rdap-server.ts",
+    "example:cli": "tsx examples/rdap-cli.ts",
+    "prepack": "npm run build"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/funish/axis.git"
   },
   "keywords": [
-    "dns",
     "rdap",
-    "ip",
-    "network",
-    "dns-management",
-    "doh",
-    "cloudflare",
-    "vercel",
-    "dnspod",
+    "whois",
     "domain",
-    "records",
-    "typescript",
+    "ip",
+    "asn",
+    "registry",
+    "icann",
+    "rfc",
+    "bootstrap",
     "h3",
-    "cidr",
-    "ipv4",
-    "ipv6"
+    "server",
+    "client"
   ],
   "author": {
     "name": "Funish",
@@ -41,14 +56,15 @@
     "url": "https://github.com/funish/axis/issues"
   },
   "homepage": "https://github.com/funish/axis#readme",
-  "devDependencies": {
-    "@funish/basis": "0.1.2",
-    "@prettier/plugin-oxc": "0.0.4",
-    "@types/node": "24.10.1",
-    "oxlint": "1.28.0",
-    "oxlint-tsgolint": "0.6.0",
-    "prettier": "3.6.2",
-    "unbuild": "3.6.1"
+  "dependencies": {
+    "h3": "2.0.1-rc.5",
+    "ofetch": "1.4.1",
+    "whoisserver-world": "^1.1.36"
   },
-  "packageManager": "pnpm@10.22.0+sha512.bf049efe995b28f527fd2b41ae0474ce29186f7edcb3bf545087bd61fbbebb2bf75362d1307fda09c2d288e1e499787ac12d4fcb617a974718a6051f2eee741c"
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "tsx": "^4.22.4",
+    "typescript": "^5.7.3",
+    "unbuild": "3.6.1"
+  }
 }
