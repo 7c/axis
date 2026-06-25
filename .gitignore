@@ -89,7 +89,9 @@ out
 
 # Nuxt.js build / generate output
 .nuxt
-dist
+
+# Note: this package's build output (dist/) is intentionally committed so that
+# `npm i github:7c/axis` works even with ignore-scripts (no install-time build).
 
 # Gatsby files
 .cache/
